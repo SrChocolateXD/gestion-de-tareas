@@ -59,19 +59,16 @@ En Linux o macOS:
 .venv/bin/python benchmark.py --salida evidencia/repeticion_local.json
 ```
 
-Se generan 60 000 documentos sintéticos en una base temporal con nombre único. La prueba elimina su propia base al terminar. Si utilizas un MongoDB con autenticación, la cuenta de pruebas necesita permiso para crear y eliminar esa base. La base de la aplicación se conserva. Los resultados originales están en `evidencia/resultados_mongodb.json`.
-
-La prueba compara cuatro consultas para la misma página filtrada: A (sin índice compuesto y con `skip`), B (con índice compuesto), C (con índice y proyección) y D (con índice, proyección y cursor). Ejecuta `explain("executionStats")`, hace cinco consultas de calentamiento y toma 21 mediciones por variante. Comprueba que las cuatro consultas devuelvan los mismos identificadores en el mismo orden. Los tiempos cambiarán según el equipo.
 
 ## Archivos
 
-| Archivo o carpeta | Función |
-| --- | --- |
-| `app.py` | Rutas, validación, formularios y comandos de inicialización |
-| `tasks.py` | Índice, filtros, proyección y paginación |
-| `templates/` y `static/` | Interfaz web |
-| `benchmark.py` | Carga temporal y comparación antes y después |
-| `evidencia/resultados_mongodb.json` | Consultas, planes, muestras y métricas de la prueba original |
-| `compose.yaml` y `requirements.txt` | Configuración local de MongoDB y dependencias de Python |
+Archivo o carpeta  Función 
+ ---  --- 
+ `app.py`  Rutas, validación, formularios y comandos de inicialización 
+ `tasks.py`  Índice, filtros, proyección y paginación 
+ `templates/` y `static/`  Interfaz web 
+`benchmark.py`  Carga temporal y comparación antes y después 
+ `evidencia/resultados_mongodb.json`  Consultas, planes, muestras y métricas de la prueba original 
+ `compose.yaml` y `requirements.txt`  Configuración local de MongoDB y dependencias de Python 
 
 Las acciones de escritura se envían mediante formularios POST protegidos por un token CSRF. En la edición se conserva la fecha de creación y se actualizan solamente los campos del formulario y la fecha de modificación.
