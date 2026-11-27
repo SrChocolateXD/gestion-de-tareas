@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ statuses.get(status, "Todas las tareas") }}{% endblock %}
+{% block content %}
+  <header class="page-heading">
+    <div>
+      <h1>{{ statuses.get(status, "Todas las tareas") }}</h1>
+      <p>Consulta y organiza las actividades de tu equipo.</p>
+    </div>
+    <a class="button primary" href="{{ url_for('create') }}"><span aria-hidden="true">＋</span> Nueva tarea</a>
+  </header>
+
+  {% if tasks %}
+    <div class="table-card">
+      <table>
+        <caption class="sr-only">Listado de tareas</caption>
+        <thead>
+          <tr><th scope="col">Tarea</th><th scope="col">Estado</th><th scope="col">Prioridad</th>
+              <th scope="col">Vencimiento</th><th scope="col"><span class="sr-only">Acciones</span></th></tr>
+        </thead>
+        <tbody>
+          {% for task in tasks %}
+          <tr>
+            <th scope="row">
+              <a class="task-link" href="{{ url_for('detail', task_id=task._id) }}">{{ task.titulo }}</a>
+            </th>
+            <td><span class="badge {{ task.estado }}"><span aria-hidden="true"></span>{{ task_status[task.estado] }}</span></td>
+            <td class="priority {{ task.prioridad }}">{{ priorities[task.prioridad] }}</td>
+            <td class="due">{{ task.vence_el|fecha }}</td>
+            <td class="actions"><a class="edit-link" href="{{ url_for('edit', task_id=task._id) }}"
+                                   aria-label="Editar {{ task.titulo }}">Editar</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <section class="empty">
+      <h2>{{ "No hay tareas en esta página" if after else "No hay tareas en esta vista" }}</h2>
+      <p>{{ "Vuelve al inicio del listado." if after else "Las tareas aparecerán aquí cuando se registren." }}</p>
+      {% if after %}
+        <a href="{{ url_for('index', estado=status) }}">Volver al inicio</a>
+      {% elif not status %}
+        <a href="{{ url_for('create') }}">Crear una tarea</a>
+      {% endif %}
+    </section>
+  {% endif %}
+  {% if tasks or after %}
+    <nav class="pagination" aria-label="Paginación de tareas">
+      <span>{{ tasks|length }} {{ "tarea en esta página" if tasks|length == 1 else "tareas en esta página" }}</span>
+      <div class="pagination-links">
+        {% if after %}<a class="button secondary" href="{{ url_for('index', estado=status) }}">Primera página</a>{% endif %}
+        {% if next_after %}
+          <a class="button secondary" rel="next"
+             href="{{ url_for('index', estado=status, despues=next_after) }}">Siguiente <span aria-hidden="true">→</span></a>
+        {% endif %}
+      </div>
+    </nav>
+  {% endif %}
+{% endblock %}

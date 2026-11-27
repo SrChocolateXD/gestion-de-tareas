@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ task.titulo }}{% endblock %}
+{% block content %}
+  <a class="back" href="{{ url_for('index') }}"><span aria-hidden="true">←</span> Volver a tareas</a>
+  <header class="page-heading compact">
+    <h1>{{ task.titulo }}</h1>
+    <a class="button primary" href="{{ url_for('edit', task_id=task._id) }}">Editar tarea</a>
+  </header>
+  <article class="form-card detail">
+    <dl class="facts">
+      <div><dt>Estado</dt><dd><span class="badge {{ task.estado }}"><span aria-hidden="true"></span>{{ task_status[task.estado] }}</span></dd></div>
+      <div><dt>Prioridad</dt><dd class="priority {{ task.prioridad }}">{{ priorities[task.prioridad] }}</dd></div>
+      <div><dt>Vencimiento</dt><dd>{{ task.vence_el|fecha }}</dd></div>
+    </dl>
+    <h2>Descripción</h2>
+    <p class="description">{{ task.descripcion or "Sin descripción." }}</p>
+    <div class="button-row"><a class="button secondary danger-text"
+         href="{{ url_for('delete', task_id=task._id) }}">Eliminar tarea</a></div>
+  </article>
+{% endblock %}

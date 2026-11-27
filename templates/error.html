@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+  <header class="page-heading compact"><h1>{{ title }}</h1></header>
+  <div class="form-card">
+    <p>{{ message }}</p>
+    <a class="button secondary" href="{{ url_for('index') }}">Volver a tareas</a>
+  </div>
+{% endblock %}

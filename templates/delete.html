@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Eliminar tarea{% endblock %}
+{% block content %}
+  <a class="back" href="{{ url_for('detail', task_id=task._id) }}"><span aria-hidden="true">←</span> Volver a la tarea</a>
+  <header class="page-heading compact"><h1>Eliminar tarea</h1></header>
+  <form class="form-card" method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <p>Se eliminará <strong>{{ task.titulo }}</strong> de forma permanente.</p>
+    <div class="button-row">
+      <a class="button secondary" href="{{ url_for('detail', task_id=task._id) }}">Cancelar</a>
+      <button class="button danger" type="submit">Confirmar eliminación</button>
+    </div>
+  </form>
+{% endblock %}

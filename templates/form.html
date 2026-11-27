@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% set heading = "Nueva tarea" if mode == "create" else "Editar tarea" %}
+{% set back = url_for('index') if mode == "create" else url_for('detail', task_id=task._id) %}
+{% block title %}{{ heading }}{% endblock %}
+{% macro field_error(field) %}
+  {% if field in errors %}<p class="field-error" id="{{ field }}-error">{{ errors[field] }}</p>{% endif %}
+{% endmacro %}
+{% macro error_attrs(field) -%}
+  {% if field in errors %}aria-invalid="true" aria-describedby="{{ field }}-error"{% endif %}
+{%- endmacro %}
+{% block content %}
+  <a class="back" href="{{ back }}"><span aria-hidden="true">←</span> {{ "Volver a tareas" if mode == "create" else "Volver a la tarea" }}</a>
+  <header class="page-heading compact"><h1>{{ heading }}</h1></header>
+  <form class="form-card" method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    {% if errors %}<p class="form-error" role="alert">Revisa los campos indicados.</p>{% endif %}
+    <div class="field">
+      <label for="titulo">Título</label>
+      <input id="titulo" name="titulo" type="text" maxlength="100" required
+             value="{{ task.get('titulo', '') }}" {{ error_attrs("titulo") }}>
+      {{ field_error("titulo") }}
+    </div>
+    <div class="field">
+      <label for="descripcion">Descripción <span class="optional">Opcional</span></label>
+      <textarea id="descripcion" name="descripcion" rows="5" maxlength="2000"
+                {{ error_attrs("descripcion") }}>{{ task.get('descripcion', '') }}</textarea>
+      {{ field_error("descripcion") }}
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="estado">Estado</label>
+        <select id="estado" name="estado" required {{ error_attrs("estado") }}>
+          {% for key, label in task_status.items() %}
+            <option value="{{ key }}" {{ 'selected' if task.estado == key }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        {{ field_error("estado") }}
+      </div>
+      <div class="field">
+        <label for="prioridad">Prioridad</label>
+        <select id="prioridad" name="prioridad" required {{ error_attrs("prioridad") }}>
+          {% for key, label in priorities.items() %}
+            <option value="{{ key }}" {{ 'selected' if task.prioridad == key }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        {{ field_error("prioridad") }}
+      </div>
+    </div>
+    <div class="field">
+      <label for="vence_el">Vencimiento <span class="optional">Opcional</span></label>
+      <input id="vence_el" name="vence_el" type="date" value="{{ task.get('vence_el', '') }}"
+             {{ error_attrs("vence_el") }}>
+      {{ field_error("vence_el") }}
+    </div>
+    <div class="button-row">
+      <a class="button secondary" href="{{ back }}">Cancelar</a>
+      <button class="button primary" type="submit">{{ "Crear tarea" if mode == "create" else "Guardar cambios" }}</button>
+    </div>
+  </form>
+{% endblock %}
